@@ -1,0 +1,76 @@
+# 株価解析・自動売買システム設定ファイル
+
+# データ取得設定
+data:
+  default_period: "1y"
+  default_interval: "1d"
+  cache_dir: "data"
+
+# トレーディング設定
+trading:
+  initial_capital: 1000000  # 初期資金（円）
+  max_position_size: 0.2    # 最大ポジションサイズ（総資金の割合）
+  stop_loss_pct: 0.05       # ストップロス率（5%）
+  take_profit_pct: 0.10     # 利益確定率（10%）
+  commission: 0.001         # 取引手数料率（0.1%）
+
+# テクニカル分析設定
+indicators:
+  sma:
+    short_period: 20
+    medium_period: 50
+    long_period: 200
+
+  ema:
+    fast_period: 12
+    slow_period: 26
+
+  macd:
+    fast_period: 12
+    slow_period: 26
+    signal_period: 9
+
+  rsi:
+    period: 14
+    oversold: 30
+    overbought: 70
+
+  bollinger_bands:
+    period: 20
+    std_dev: 2
+
+  stochastic:
+    period: 14
+    smooth_period: 3
+
+  atr:
+    period: 14
+
+# 戦略設定
+strategies:
+  ma_cross:
+    short_period: 20
+    long_period: 50
+
+  rsi:
+    period: 14
+    oversold: 30
+    overbought: 70
+
+  composite:
+    use_trend: true
+    use_rsi: true
+    use_macd: true
+
+# バックテスト設定
+backtest:
+  default_period: "2y"
+  risk_free_rate: 0.02  # リスクフリーレート（年率2%）
+  generate_report: true
+  output_dir: "logs"
+
+# ログ設定
+logging:
+  level: "INFO"
+  output_dir: "logs"
+  save_trades: true
